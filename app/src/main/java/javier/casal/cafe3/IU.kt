@@ -148,7 +148,7 @@ fun EntradaDinero(valor: String, onValorChange: (String) -> Unit, modifier: Modi
         onValueChange = onValorChange,
         label = { Text("Cantidad") },
         singleLine = true,
-        //keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         modifier = modifier
     )
 }

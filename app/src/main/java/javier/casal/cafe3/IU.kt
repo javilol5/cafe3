@@ -25,20 +25,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
+// Composable principal de la interfaz de usuario en Jetpack Compose
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IU(model: MyViewModel) {
+    // Observa el saldo total acumulado desde el ViewModel
     val totalDinero by model.totalDinero.collectAsState()
+    // Estado local del texto introducido para añadir saldo
     var entradaTexto by remember { mutableStateOf("") }
 
+    // Lista local de opciones para el desplegable
     val opcionesCafe = listOf("cafe1", "cafe2", "cafe3")
+    // Controla si el menú desplegable está abierto o cerrado
     var expandido by remember { mutableStateOf(false) }
+    // Almacena el café elegido en la UI
     var cafeSeleccionado by remember { mutableStateOf("") }
 
+    // Estados locales para los checkboxes de extras
     var azucar by remember { mutableStateOf(false) }
     var miel by remember { mutableStateOf(false) }
     var hielo by remember { mutableStateOf(false) }
 
+    // Contenedor vertical principal distribuido de arriba a abajo
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -46,6 +54,7 @@ fun IU(model: MyViewModel) {
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Fila superior: etiqueta y menú desplegable de selección de café
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -58,6 +67,7 @@ fun IU(model: MyViewModel) {
                 onExpandedChange = { expandido = !expandido },
                 modifier = Modifier.weight(1f)
             ) {
+                // Campo de solo lectura que muestra la opción seleccionada y el icono desplegable
                 OutlinedTextField(
                     value = cafeSeleccionado,
                     onValueChange = {},
@@ -68,6 +78,7 @@ fun IU(model: MyViewModel) {
                         .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                         .fillMaxWidth()
                 )
+                // Lista desplegable con las opciones de café
                 ExposedDropdownMenu(
                     expanded = expandido,
                     onDismissRequest = { expandido = false }
@@ -85,6 +96,7 @@ fun IU(model: MyViewModel) {
             }
         }
 
+        // Sección intermedia: casillas de verificación para extras del café
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.Start
@@ -103,6 +115,7 @@ fun IU(model: MyViewModel) {
             }
         }
 
+        // Fila inferior: entrada de importe, botón para añadir saldo y visualización del total
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -116,6 +129,7 @@ fun IU(model: MyViewModel) {
             Spacer(modifier = Modifier.width(8.dp))
             AnadirDinero(
                 onClick = {
+                    // Envía el texto al ViewModel para validar y sumar al saldo, luego limpia el campo
                     model.calcular(entradaTexto)
                     entradaTexto = ""
                 }
@@ -126,6 +140,7 @@ fun IU(model: MyViewModel) {
     }
 }
 
+// Campo de texto para escribir la cantidad de dinero a introducir
 @Composable
 fun EntradaDinero(valor: String, onValorChange: (String) -> Unit, modifier: Modifier = Modifier) {
     OutlinedTextField(
@@ -138,6 +153,7 @@ fun EntradaDinero(valor: String, onValorChange: (String) -> Unit, modifier: Modi
     )
 }
 
+// Botón que dispara la acción de añadir saldo
 @Composable
 fun AnadirDinero(onClick: () -> Unit) {
     Button(onClick = onClick) {
@@ -145,6 +161,7 @@ fun AnadirDinero(onClick: () -> Unit) {
     }
 }
 
+// Muestra el saldo total actual y registra un log de depuración
 @Composable
 fun TotalDinero(total: Double) {
     Text(text = "Total: $total")
